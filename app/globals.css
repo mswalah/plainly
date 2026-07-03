@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-dyslexic: "Atkinson Hyperlegible", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6f5f1;
+  color: #1c1f23;
+}
+
+/* Visible keyboard focus everywhere -- non-negotiable for an accessibility tool */
+:focus-visible {
+  outline: 3px solid #2f6f62;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-size-step {
+  transition: font-size 0.15s ease;
+}
+
+::selection {
+  background-color: #e8a33d;
+  color: #1c1f23;
+}
+
+/* High contrast mode */
+.contrast-mode {
+  background-color: #0b0d0f !important;
+  color: #f8f7f3 !important;
+}
+
+.contrast-mode .surface {
+  background-color: #16191c !important;
+  border-color: #34383d !important;
+}
+
+.contrast-mode .muted {
+  color: #c7c4bb !important;
+}
+
+textarea::placeholder {
+  color: #9a968c;
+}
+
+/* Custom scrollbar — thin, honey-coloured, barely there */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dedad0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8a33d;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #dedad0 transparent;
+}
+
+/* Custom cursor — hides the native cursor when our JS one is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
